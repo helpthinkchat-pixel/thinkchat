@@ -1,0 +1,7 @@
+{
+  "name": "ThinkChat",
+  "description": "ThinkChat is a professional, all-in-one conversational AI platform that helps users chat, research, generate images, and work with documents easily.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
