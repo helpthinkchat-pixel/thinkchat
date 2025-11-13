@@ -4,17 +4,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ThinkChat - Conversational AI Platform</title>
+    <title>ThinkChat - AI That Thinks With You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         darkMode: 'class',
         theme: {
           extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
             colors: {
               primary: {
                 DEFAULT: '#0D6EFD',
                 dark: '#3B82F6'
+              },
+              neon: {
+                green: '#10b981',
+                blue: '#3b82f6',
+                violet: '#8b5cf6',
+                cyan: '#06b6d4',
+                emerald: '#059669',
               },
               light: {
                 bg: '#F8FAFC',
@@ -25,16 +38,81 @@
               },
               dark: {
                 bg: '#000000',
-                'bg-secondary': '#171717',
+                'bg-secondary': '#0a0a0a',
+                'bg-tertiary': '#171717',
                 text: '#FFFFFF',
                 'text-secondary': '#a3a3a3',
-                border: '#404040'
+                border: '#262626'
               }
-            }
+            },
+            animation: {
+              'glow-pulse': 'glow-pulse 2s ease-in-out infinite',
+              'float': 'float 3s ease-in-out infinite',
+              'typing': 'typing 1.5s steps(40) infinite',
+              'gradient': 'gradient 3s ease infinite',
+            },
+            keyframes: {
+              'glow-pulse': {
+                '0%, 100%': { opacity: '1', filter: 'brightness(1)' },
+                '50%': { opacity: '0.8', filter: 'brightness(1.2)' },
+              },
+              'float': {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              'typing': {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0' },
+              },
+              'gradient': {
+                '0%, 100%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+              },
+            },
+            backdropBlur: {
+              xs: '2px',
+            },
           }
         }
       }
     </script>
+    <style>
+      @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+        50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8); }
+      }
+      .glow-border {
+        position: relative;
+        background: linear-gradient(145deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+        border: 1px solid rgba(59, 130, 246, 0.3);
+      }
+      .glow-border:hover {
+        border-color: rgba(59, 130, 246, 0.6);
+        box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+      }
+      .glass-effect {
+        background: rgba(23, 23, 23, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .neural-line {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: draw-line 3s ease-in-out infinite;
+      }
+      @keyframes draw-line {
+        0%, 100% { stroke-dashoffset: 1000; }
+        50% { stroke-dashoffset: 0; }
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #10b981, #3b82f6, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        background-size: 200% 200%;
+        animation: gradient 3s ease infinite;
+      }
+    </style>
   <script type="importmap">
 {
   "imports": {
